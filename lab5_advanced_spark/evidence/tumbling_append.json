@@ -1,0 +1,112 @@
+[
+  {
+    "batchId": 0,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:27:25.063Z",
+      "max": "2025-12-17T13:22:07.063Z",
+      "min": "2025-12-17T11:34:07.063Z",
+      "watermark": "1970-01-01T00:00:00.000Z"
+    },
+    "dropped_by_watermark": 0
+  },
+  {
+    "batchId": 1,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:28:53.217Z",
+      "max": "2025-12-17T13:18:07.064Z",
+      "min": "2025-12-17T11:30:07.064Z",
+      "watermark": "2025-12-17T13:12:07.063Z"
+    },
+    "dropped_by_watermark": 0
+  },
+  {
+    "batchId": 2,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:03:54.207Z",
+      "max": "2025-12-17T12:46:07.064Z",
+      "min": "2025-12-17T11:37:07.064Z",
+      "watermark": "2025-12-17T13:12:07.063Z"
+    },
+    "dropped_by_watermark": 14
+  },
+  {
+    "batchId": 3,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:16:27.065Z",
+      "max": "2025-12-17T13:29:07.065Z",
+      "min": "2025-12-17T11:29:07.065Z",
+      "watermark": "2025-12-17T13:12:07.063Z"
+    },
+    "dropped_by_watermark": 11
+  },
+  {
+    "batchId": 4,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:28:11.681Z",
+      "max": "2025-12-17T13:29:07.066Z",
+      "min": "2025-12-17T11:43:07.065Z",
+      "watermark": "2025-12-17T13:19:07.065Z"
+    },
+    "dropped_by_watermark": 9
+  },
+  {
+    "batchId": 5,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:20:14.125Z",
+      "max": "2025-12-17T13:25:07.067Z",
+      "min": "2025-12-17T11:35:07.066Z",
+      "watermark": "2025-12-17T13:19:07.066Z"
+    },
+    "dropped_by_watermark": 16
+  },
+  {
+    "batchId": 6,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:35:19.924Z",
+      "max": "2025-12-17T13:22:07.067Z",
+      "min": "2025-12-17T11:33:07.067Z",
+      "watermark": "2025-12-17T13:19:07.066Z"
+    },
+    "dropped_by_watermark": 10
+  },
+  {
+    "batchId": 7,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:34:07.067Z",
+      "max": "2025-12-17T13:21:07.068Z",
+      "min": "2025-12-17T11:30:07.068Z",
+      "watermark": "2025-12-17T13:19:07.066Z"
+    },
+    "dropped_by_watermark": 9
+  },
+  {
+    "batchId": 8,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:37:34.760Z",
+      "max": "2025-12-17T13:27:07.068Z",
+      "min": "2025-12-17T11:38:07.068Z",
+      "watermark": "2025-12-17T13:19:07.066Z"
+    },
+    "dropped_by_watermark": 10
+  },
+  {
+    "batchId": 9,
+    "numInputRows": 100,
+    "eventTime": {
+      "avg": "2025-12-17T12:22:17.069Z",
+      "max": "2025-12-17T13:14:07.069Z",
+      "min": "2025-12-17T11:35:07.069Z",
+      "watermark": "2025-12-17T13:19:07.066Z"
+    },
+    "dropped_by_watermark": 12
+  }
+]

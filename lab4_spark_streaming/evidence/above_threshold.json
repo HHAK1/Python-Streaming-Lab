@@ -1,0 +1,26 @@
+[
+  {
+    "batchId": 0,
+    "numInputRows": 50,
+    "eventTime": null,
+    "dropped_by_watermark": 0
+  },
+  {
+    "batchId": 1,
+    "numInputRows": 50,
+    "eventTime": null,
+    "dropped_by_watermark": 0
+  },
+  {
+    "batchId": 2,
+    "numInputRows": 50,
+    "eventTime": null,
+    "dropped_by_watermark": 0
+  },
+  {
+    "batchId": 3,
+    "numInputRows": 50,
+    "eventTime": null,
+    "dropped_by_watermark": 0
+  }
+]

@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+.lab-runs/
+spark-warehouse/
+artifacts/
+creditcard.csv
+creditcard.zip

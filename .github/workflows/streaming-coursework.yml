@@ -1,0 +1,65 @@
+name: Individual Spark, ML and Kafka quality labs
+on:
+  push:
+    paths:
+      - 'lab4_spark_streaming/**'
+      - 'lab5_advanced_spark/**'
+      - 'lab6_ml_streaming/**'
+      - 'extra_kafka_data_quality/**'
+      - 'streaming_runtime/**'
+      - '.github/workflows/streaming-coursework.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r streaming_runtime/requirements.txt
+          jars="$(python -m streaming_runtime.connector "$RUNNER_TEMP/spark-jars")"
+          echo "LAB_SPARK_JARS=$jars" >> "$GITHUB_ENV"
+      - name: Retrieve the original credit-card data
+        run: |
+          curl -fLsS --retry 3 --max-time 300 https://www.kaggle.com/api/v1/datasets/download/mlg-ulb/creditcardfraud -o "$RUNNER_TEMP/creditcard.zip"
+          unzip -p "$RUNNER_TEMP/creditcard.zip" creditcard.csv > "$RUNNER_TEMP/creditcard.csv"
+          echo "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89  $RUNNER_TEMP/creditcard.csv" | sha256sum --check
+      - name: Start Docker Kafka
+        run: docker compose -f lab2_kafka_cli/docker-compose.yml up -d --wait --wait-timeout 180
+      - name: Run and verify the lab submissions
+        run: |
+          python pipeline.py
+          python -m unittest extra_kafka_data_quality.test_consumer
+          for lab in intro advanced quality; do
+            python -m streaming_runtime.run "$lab" --run grading --output-root "$RUNNER_TEMP/results"
+          done
+          python -m streaming_runtime.run quality --run grading --mode consume --output-root "$RUNNER_TEMP/results"
+          python -m streaming_runtime.run quality --run grading --mode verify --output-root "$RUNNER_TEMP/results"
+          python -m streaming_runtime.run ml --run grading --data "$RUNNER_TEMP/creditcard.csv" --output-root "$RUNNER_TEMP/results"
+      - name: Retain small execution summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: individual-coursework-results
+          path: |
+            ${{ runner.temp }}/results/grading/*/results.json
+            ${{ runner.temp }}/results/grading/*/progress/*.json
+          if-no-files-found: warn
+      - name: Stop lab services
+        if: always()
+        run: docker compose -f lab2_kafka_cli/docker-compose.yml down -v

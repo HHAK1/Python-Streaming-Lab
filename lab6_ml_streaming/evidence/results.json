@@ -1,0 +1,101 @@
+{
+  "csv_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "source_rows": 284807,
+  "split_rows": [
+    170882,
+    56963,
+    56962
+  ],
+  "split_frauds": [
+    360,
+    57,
+    75
+  ],
+  "scored": 56962,
+  "true_positive": 50,
+  "false_positive": 4,
+  "false_negative": 25,
+  "true_negative": 56883,
+  "precision": 0.9259259259259259,
+  "recall": 0.6666666666666666,
+  "average_precision": 0.7451040019280694,
+  "fraud_prevalence": 0.001316667251852112,
+  "amount_threshold": 1454.428400000001,
+  "amount_anomalies": 238,
+  "max_probability_error": 4.6629367034256575e-15,
+  "hours_flagged": [],
+  "hours": [
+    {
+      "hour": 40,
+      "n": 5687,
+      "mean_risk": 0.07733448108128721,
+      "positive_rate": 0.0008791981712678037,
+      "anomaly_rate": 0.00703358537014243,
+      "mean_risk_shift": 0.00395099690859195,
+      "drift_alert": false
+    },
+    {
+      "hour": 41,
+      "n": 8284,
+      "mean_risk": 0.075652713915503,
+      "positive_rate": 0.0016900048285852245,
+      "anomaly_rate": 0.005190729116368904,
+      "mean_risk_shift": 0.0022692297428077435,
+      "drift_alert": false
+    },
+    {
+      "hour": 42,
+      "n": 8432,
+      "mean_risk": 0.07251649232068887,
+      "positive_rate": 0.0014231499051233396,
+      "anomaly_rate": 0.003795066413662239,
+      "mean_risk_shift": -0.0008669918520063935,
+      "drift_alert": false
+    },
+    {
+      "hour": 43,
+      "n": 7655,
+      "mean_risk": 0.07205410966950751,
+      "positive_rate": 0.001045068582625735,
+      "anomaly_rate": 0.003919007184846506,
+      "mean_risk_shift": -0.0013293745031877496,
+      "drift_alert": false
+    },
+    {
+      "hour": 44,
+      "n": 7776,
+      "mean_risk": 0.06886566683172801,
+      "positive_rate": 0.0011574074074074073,
+      "anomaly_rate": 0.00360082304526749,
+      "mean_risk_shift": -0.004517817340967248,
+      "drift_alert": false
+    },
+    {
+      "hour": 45,
+      "n": 7808,
+      "mean_risk": 0.0684854908509107,
+      "positive_rate": 0.00012807377049180329,
+      "anomaly_rate": 0.003586065573770492,
+      "mean_risk_shift": -0.004897993321784561,
+      "drift_alert": false
+    },
+    {
+      "hour": 46,
+      "n": 6464,
+      "mean_risk": 0.06774394801607182,
+      "positive_rate": 0.0004641089108910891,
+      "anomaly_rate": 0.0029393564356435644,
+      "mean_risk_shift": -0.005639536156623437,
+      "drift_alert": false
+    },
+    {
+      "hour": 47,
+      "n": 4856,
+      "mean_risk": 0.07316478423591119,
+      "positive_rate": 0.00041186161449752884,
+      "anomaly_rate": 0.0037067545304777594,
+      "mean_risk_shift": -0.00021869993678406974,
+      "drift_alert": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "input_sha256": "0f92364411b8f50a1ca8cc305e16cb2d4ac2dfc6cd268edc1470ee53f3329897",
+  "published": 56,
+  "valid": 34,
+  "rejected": 22,
+  "distinct_source_offsets": 56,
+  "rejection_reasons": {
+    "invalid_count_type": 12,
+    "invalid_country": 4,
+    "negative_count": 3,
+    "malformed_json": 3
+  },
+  "samples": [
+    {
+      "source_offset": 0,
+      "ORIGIN_COUNTRY_NAME": "Romania",
+      "DEST_COUNTRY_NAME": "United States",
+      "count": 15
+    },
+    {
+      "source_offset": 1,
+      "reason": "invalid_count_type",
+      "raw": "{\"ORIGIN_COUNTRY_NAME\":\"croatia\",\"DEST_COUNTRY_NAME\":\"United States\",\"count\":\"1\"}"
+    },
+    {
+      "source_offset": 4,
+      "reason": "negative_count",
+      "raw": "{\"ORIGIN_COUNTRY_NAME\":\"United States\",\"DEST_COUNTRY_NAME\":\"Egypt\",\"count\":-15}"
+    },
+    {
+      "source_offset": 8,
+      "reason": "malformed_json",
+      "raw": "THIS_IS_NOT_JSON"
+    },
+    {
+      "source_offset": 16,
+      "ORIGIN_COUNTRY_NAME": "United States",
+      "DEST_COUNTRY_NAME": "Anguilla",
+      "count": 0
+    }
+  ]
+}
